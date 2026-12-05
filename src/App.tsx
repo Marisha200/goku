@@ -83,6 +83,8 @@ import { CLASS5_HERO } from "./data/class5Content";
 import { Class5Section } from "./components/Class5Section";
 import { CLASS6_HERO } from "./data/class6Content";
 import { Class6Section } from "./components/Class6Section";
+import { CLASS7_HERO } from "./data/class7Content";
+import { Class7Section } from "./components/Class7Section";
 import {
   ClassVideosMaterial,
   ClassVideoItem,
@@ -199,10 +201,6 @@ export default function App() {
   });
   const [mandalaActive, setMandalaActive] = useState<boolean>(false);
   const [mandalaIntent, setMandalaIntent] = useState<string>("");
-
-  // Shihan Graduation States (Class 7)
-  const [c7DiplomaName, setC7DiplomaName] = useState<string>("");
-  const [c7ViewingDiploma, setC7ViewingDiploma] = useState<boolean>(false);
 
   // Class 2 Quiz States
   const [c2QuizAnswers, setC2QuizAnswers] = useState<Record<number, number>>({});
@@ -596,21 +594,7 @@ export default function App() {
               { id: 6, label: "Clase VI" },
               { id: 7, label: "Clase VII" }
             ].map((clase) => {
-              const isLocked = clase.id >= 7;
               const isActive = selectedClass === clase.id;
-
-              if (isLocked) {
-                return (
-                  <div
-                    key={clase.id}
-                    className="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1 transition-all shrink-0 text-natural-bg/40 cursor-not-allowed select-none"
-                    title="Clase por definir"
-                  >
-                    <Lock className="w-3 h-3 opacity-60" />
-                    <span>{clase.label}</span>
-                  </div>
-                );
-              }
 
               return (
                 <button
@@ -673,20 +657,7 @@ export default function App() {
                 { id: 6, label: "Clase VI" },
                 { id: 7, label: "Clase VII" }
               ].map((clase) => {
-                const isLocked = clase.id >= 7;
                 const isActive = selectedClass === clase.id;
-
-                if (isLocked) {
-                  return (
-                    <div
-                      key={clase.id}
-                      className="p-3 rounded-lg text-left text-xs font-semibold flex items-center space-x-2.5 transition-all border bg-gray-50/50 text-gray-400 border-gray-200 cursor-not-allowed select-none"
-                    >
-                      <Lock className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                      <span>{clase.label}</span>
-                    </div>
-                  );
-                }
 
                 return (
                   <button
@@ -724,7 +695,7 @@ export default function App() {
               {selectedClass === 4 && CLASS4_HERO.title}
               {selectedClass === 5 && CLASS5_HERO.title}
               {selectedClass === 6 && CLASS6_HERO.title}
-              {selectedClass === 7 && "Clase VII: El Grado del Shihan (Maestro)"}
+              {selectedClass === 7 && CLASS7_HERO.title}
             </h2>
             <p className="mt-2 text-natural-text-muted text-sm sm:text-base italic max-w-xl mx-auto leading-relaxed">
               {selectedClass === 1 && "“La transmisión completa de los secretos esenciales. El camino para aprender, sanar y encender la chispa del Satori.”"}
@@ -733,7 +704,7 @@ export default function App() {
               {selectedClass === 4 && `“${CLASS4_HERO.quote}”`}
               {selectedClass === 5 && `“${CLASS5_HERO.quote}”`}
               {selectedClass === 6 && `“${CLASS6_HERO.quote}”`}
-              {selectedClass === 7 && "“El compromiso último con la pureza, la compasión, la ética de la enseñanza y el diploma oficial de graduación.”"}
+              {selectedClass === 7 && `“${CLASS7_HERO.quote}”`}
             </p>
           </div>
         </section>
@@ -942,60 +913,58 @@ export default function App() {
                 </button>
 
                 {/* Card 6 */}
-                 <button 
-                    onClick={() => changeClass(6)}
-                    className="text-left bg-white p-6 rounded-3xl border border-natural-border hover:border-natural-primary/50 hover:shadow-2xs transition-all duration-300 group flex flex-col justify-between h-64 cursor-pointer"
-                  >
-                    <div>
-                      <div className="flex justify-between items-start mb-4">
-                        <div className="p-3 rounded-2xl bg-natural-sand text-natural-primary group-hover:bg-natural-primary group-hover:text-white transition-all">
-                          <ShieldAlert className="w-6 h-6" />
-                        </div>
-                        <span className="text-[10px] uppercase font-mono font-bold tracking-widest px-2.5 py-1 bg-[#eef6f0] text-[#3e7256] rounded-full">
-                          Disponible
-                        </span>
-                      </div>
-                      <h4 className="font-serif text-base font-bold text-natural-dark group-hover:text-natural-primary transition-colors">
-                        Clase VI: El Maestro y su Responsabilidad
-                      </h4>
-                      <p className="text-xs text-natural-text-muted mt-2 leading-relaxed line-clamp-3">
-                        Ética, consentimiento, autoridad con humildad, discernimiento crítico, manejo de situaciones difíciles y evaluación práctica.
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-natural-primary pt-4 mt-auto border-t border-natural-border/40 w-full">
-                      <span>Ingresar a Clase VI</span>
-                      <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </button>
-
-                {/* Card 7 (Locked) */}
-                <div 
-                  className="bg-[#faf9fa]/80 p-6 rounded-3xl border border-dashed border-gray-200 text-gray-500 flex flex-col justify-between h-auto min-h-[19.5rem] shadow-3xs relative overflow-hidden group"
+                <button 
+                  onClick={() => changeClass(6)}
+                  className="text-left bg-white p-6 rounded-3xl border border-natural-border hover:border-natural-primary/50 hover:shadow-2xs transition-all duration-300 group flex flex-col justify-between h-64 cursor-pointer"
                 >
-                  <div className="absolute top-4 right-4 text-gray-400">
-                    <Lock className="w-4 h-4" />
-                  </div>
                   <div>
-                    <div className="flex justify-between items-start mb-3">
-                      <div className="p-2.5 rounded-2xl bg-gray-100 text-gray-400">
-                        <GraduationCap className="w-5 h-5" />
+                    <div className="flex justify-between items-start mb-4">
+                      <div className="p-3 rounded-2xl bg-natural-sand text-natural-primary group-hover:bg-natural-primary group-hover:text-white transition-all">
+                        <ShieldAlert className="w-6 h-6" />
                       </div>
-                      <span className="text-[9px] uppercase font-mono font-bold tracking-widest px-2 py-0.5 bg-gray-100 text-gray-400 rounded-full flex items-center gap-1">
-                        <Lock className="w-2.5 h-2.5" /> Bloqueado
+                      <span className="text-[10px] uppercase font-mono font-bold tracking-widest px-2.5 py-1 bg-[#eef6f0] text-[#3e7256] rounded-full">
+                        Disponible
                       </span>
                     </div>
-                    <h4 className="font-serif text-sm font-bold text-gray-400">
-                      Clase VII
+                    <h4 className="font-serif text-base font-bold text-natural-dark group-hover:text-natural-primary transition-colors">
+                      Clase VI: El Maestro y su Responsabilidad
                     </h4>
-                    <div className="mt-3 p-4 bg-white border border-gray-150 rounded-2xl text-xs sm:text-sm lg:text-[15px] italic text-natural-dark font-medium leading-relaxed font-sans shadow-3xs relative select-text cursor-text">
-                      &ldquo;Hay que tener todavía caos dentro de sí para poder dar a luz una estrella danzante.&rdquo;
-                      <div className="text-right text-[11px] font-bold text-natural-primary mt-2">— Friedrich Nietzsche</div>
+                    <p className="text-xs text-natural-text-muted mt-2 leading-relaxed line-clamp-3">
+                      Ética, consentimiento, autoridad con humildad, discernimiento crítico, manejo de situaciones difíciles y evaluación práctica.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-natural-primary pt-4 mt-auto border-t border-natural-border/40 w-full">
+                    <span>Ingresar a Clase VI</span>
+                    <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </button>
+
+                {/* Card 7 */}
+                <button
+                  onClick={() => changeClass(7)}
+                  className="text-left bg-white p-6 rounded-3xl border border-natural-border hover:border-natural-primary/50 hover:shadow-2xs transition-all duration-300 group flex flex-col justify-between h-64 cursor-pointer"
+                >
+                  <div>
+                    <div className="flex justify-between items-start mb-4">
+                      <div className="p-3 rounded-2xl bg-natural-sand text-natural-primary group-hover:bg-natural-primary group-hover:text-white transition-all">
+                        <GraduationCap className="w-6 h-6" />
+                      </div>
+                      <span className="text-[10px] uppercase font-mono font-bold tracking-widest px-2.5 py-1 bg-[#eef6f0] text-[#3e7256] rounded-full">
+                        Disponible
+                      </span>
                     </div>
+                    <h4 className="font-serif text-base font-bold text-natural-dark group-hover:text-natural-primary transition-colors">
+                      Clase VII: El Grado del Shihan (Maestro)
+                    </h4>
+                    <p className="text-xs text-natural-text-muted mt-2 leading-relaxed line-clamp-3">
+                      El rol del Shihan, pedagogía de Reiki por niveles, síntesis de Gokuikaiden, evaluación integradora y Diploma Oficial de Graduación.
+                    </p>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[10px] font-bold text-gray-400 pt-3 mt-auto border-t border-gray-100/60 w-full">
-                    <span>Contenido por definir</span>
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-natural-primary pt-4 mt-auto border-t border-natural-border/40 w-full">
+                    <span>Ingresar a Clase VII</span>
+                    <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </div>
-                </div>
+                </button>
               </div>
             </div>
           </div>
@@ -3156,25 +3125,14 @@ export default function App() {
                 }}
               />
 
-              {/* === TABS CLASE VII: VIDEOS Y MATERIAL === */}
-              {activeTab === "c7_videos" && (
-                <ClassVideosMaterial
-                  classTitle="Clase VII"
-                  badge="Sintonía Audiovisual"
-                  introText="Acompañá el Grado del Shihan con los recursos audiovisuales, documentos PDF y lecturas seleccionadas para la Clase VII."
-                  defaultVideos={[]}
-                  defaultMaterials={[]}
-                  onBack={() => {
-                    setActiveTab("c7_ensenar");
-                    markAsRead("c7_ensenar");
-                  }}
-                  onNext={() => {
-                    setActiveTab("c7_graduacion");
-                    markAsRead("c7_graduacion");
-                  }}
-                  nextLabel="Grado de Maestro"
-                />
-              )}
+              {/* === TABS CLASE VII: EL GRADO DEL SHIHAN (MAESTRO) === */}
+              <Class7Section
+                activeTab={activeTab}
+                onNavigateTab={(tabId) => {
+                  setActiveTab(tabId);
+                  markAsRead(tabId);
+                }}
+              />
 
             </motion.div>
           </AnimatePresence>
@@ -3204,4 +3162,3 @@ export default function App() {
     </div>
   );
 }
-
